@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelCart — Future Tech Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-t="dark">
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Ambient -->
+<div class="ambient a1"></div>
+<div class="ambient a2"></div>
+<div class="ambient a3"></div>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a class="nav-logo" href="#">PixelCart</a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="mode-btn" id="modeBtn" title="Toggle theme">🌙</button>
+    <button class="cart-pill" id="cartPill">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      Cart
+      <div class="cart-num" id="cartNum">0</div>
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span></span>
+          <span>BATCH 2026</span>
+          <span class="blink">_</span>
+          DECODELABS INDUSTRIAL KIT
+        </div>
+        <h1>NEXT<br><em>GEN</em><br><span class="ice-text">TECH</span></h1>
+        <p class="hero-sub">Premium gadgets engineered for the future. Discover hardware that pushes boundaries — built for creators, gamers, and digital architects.</p>
+        <div class="hero-ctas">
+          <button class="btn-solid" onclick="scrollTo('#products')"><span>↓ Shop Now</span></button>
+          <button class="btn-ghost" onclick="scrollTo('#offer-strip')">View Deals →</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="stat-num">2.4K+</div><div class="stat-label">Products</div></div>
+          <div><div class="stat-num">98%</div><div class="stat-label">Satisfaction</div></div>
+          <div><div class="stat-num">50+</div><div class="stat-label">Brands</div></div>
+        </div>
+      </div>
+
+      <div class="hero-carousel">
+        <div class="carousel-frame" id="cFrame">
+          <div class="scan-bar"></div>
+          <div class="c-slide on" data-idx="0">
+            <div class="c-glyph">💻</div>
+            <div class="c-tag">Laptops</div>
+            <div class="c-name">UltraBook Pro X1</div>
+            <div class="c-price">$1,299</div>
+          </div>
+          <div class="c-slide" data-idx="1">
+            <div class="c-glyph">🎧</div>
+            <div class="c-tag">Audio</div>
+            <div class="c-name">Quantum Bass Pro</div>
+            <div class="c-price">$349</div>
+          </div>
+          <div class="c-slide" data-idx="2">
+            <div class="c-glyph">⌚</div>
+            <div class="c-tag">Wearables</div>
+            <div class="c-name">NexWatch Ultra</div>
+            <div class="c-price">$499</div>
+          </div>
+          <div class="c-slide" data-idx="3">
+            <div class="c-glyph">🎮</div>
+            <div class="c-tag">Gaming</div>
+            <div class="c-name">HyperPad Elite</div>
+            <div class="c-price">$799</div>
+          </div>
+        </div>
+        <div class="carousel-nav" id="cNav"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CATEGORIES ── -->
+<section class="categories" id="categories">
+  <div class="container">
+    <div class="tag">Browse</div>
+    <div class="cat-scroll">
+      <button class="cat-chip on" data-cat="all"><span class="cat-icon">◈</span> All Items</button>
+      <button class="cat-chip" data-cat="laptop"><span class="cat-icon">💻</span> Laptops</button>
+      <button class="cat-chip" data-cat="headphone"><span class="cat-icon">🎧</span> Headphones</button>
+      <button class="cat-chip" data-cat="watch"><span class="cat-icon">⌚</span> Smart Watches</button>
+      <button class="cat-chip" data-cat="gaming"><span class="cat-icon">🎮</span> Gaming</button>
+      <button class="cat-chip" data-cat="accessory"><span class="cat-icon">🔌</span> Accessories</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section class="products" id="products">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="tag">Collection</div>
+        <div class="section-title">PREMIUM<br><em>PICKS</em></div>
+      </div>
+      <div class="section-count" id="pCount">8 Products</div>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<!-- ── OFFER ── -->
+<section class="offer-strip" id="offer-strip">
+  <div class="container">
+    <div class="strip-inner">
+      <div>
+        <div class="offer-label">Limited Time</div>
+        <div class="offer-headline"><strong>50% OFF</strong><br>Gaming Accessories</div>
+        <div class="offer-code">Use code <b>PIXEL50</b> at checkout</div>
+      </div>
+      <div class="timer-row">
+        <div class="tblock"><span class="tnum" id="tH">12</span><span class="tlabel">Hrs</span></div>
+        <div class="tblock"><span class="tnum" id="tM">34</span><span class="tlabel">Min</span></div>
+        <div class="tblock"><span class="tnum" id="tS">56</span><span class="tlabel">Sec</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="tag">Reviews</div>
+    <div class="section-title reveal">WHAT THEY<br><em>SAY</em></div>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="contact">
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <a class="flogo" href="#">PixelCart</a>
+        <p class="fdesc">Your destination for next-generation tech. Premium gadgets, unmatched quality — built for the digital future.</p>
+        <div class="socials">
+          <a class="soc" href="#">𝕏</a>
+          <a class="soc" href="#">in</a>
+          <a class="soc" href="#">𝕗</a>
+          <a class="soc" href="#">▶</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#offer-strip">Deals</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Warranty</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h5>Stay Updated</h5>
+        <div class="sub-form">
+          <input class="sub-input" type="email" placeholder="your@email.com" id="subInput">
+          <button class="sub-btn" onclick="subscribe()">→</button>
+        </div>
+        <div class="fmeta">
+          📍 Greater Lucknow, India<br>
+          ✉️ decodelabs.tech@gmail.com<br>
+          📞 +91 89330 06408
+        </div>
+      </div>
+    </div>
+    <div class="fbar">
+      <span>© 2026 PixelCart · Powered by <a href="#">DecodeLabs</a></span>
+      <span>Frontend Project 3 · Interactive Web Elements ⚡</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── MODAL ── -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="mclose" onclick="closeModal()">✕</button>
+    <div class="mcontent">
+      <div class="mvisual" id="mVisual">📦</div>
+      <div class="mdetail">
+        <div class="mtag" id="mTag">Category</div>
+        <div class="mname" id="mName">Product Name</div>
+        <div class="mstars" id="mStars">★★★★★</div>
+        <div class="mdesc" id="mDesc">Description here.</div>
+        <div class="mprice" id="mPrice">$0</div>
+        <button class="btn-solid" id="mBuy" style="width:100%;justify-content:center;"><span>Add to Cart →</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast">
+  <div class="toast-dot"></div>
+  <span id="toastText">Added to cart</span>
+</div>
+
+<script>
+/* ── DATA ── */
+const PRODUCTS = [
+  { id:1, emoji:'💻', name:'UltraBook Pro X1', desc:'15.6" 4K OLED, Intel Core i9-14th, 32GB DDR5, 2TB NVMe. 20-hr battery life.', price:'$1,299', stars:'★★★★★', cat:'laptop', badge:'Best Seller', badgeStyle:'', feat:true },
+  { id:2, emoji:'🎧', name:'Quantum Bass Pro', desc:'40hr ANC playback, Hi-Res spatial audio, titanium headband.', price:'$349', stars:'★★★★½', cat:'headphone', badge:'New', badgeStyle:'ice', feat:false },
+  { id:3, emoji:'⌚', name:'NexWatch Ultra', desc:'AMOLED sapphire, ECG + SpO2, 7-day battery, titanium case.', price:'$499', stars:'★★★★★', cat:'watch', badge:'Hot', badgeStyle:'gold', feat:false },
+  { id:4, emoji:'🎮', name:'HyperPad Elite', desc:'144Hz OLED, RTX 5090 Ti, 64GB DDR6, liquid cooling.', price:'$799', stars:'★★★★★', cat:'gaming', badge:'', badgeStyle:'', feat:false },
+  { id:5, emoji:'🖱️', name:'PrecisionMouse X', desc:'26,000 DPI optical, tri-mode wireless, 100hr battery.', price:'$89', stars:'★★★★½', cat:'accessory', badge:'Sale', badgeStyle:'gold', feat:false },
+  { id:6, emoji:'📱', name:'NexPhone 15 Ultra', desc:'6.9" ProMotion 2K, Snapdragon 9 Gen 4, 200MP periscope.', price:'$1,099', stars:'★★★★★', cat:'accessory', badge:'New', badgeStyle:'ice', feat:false },
+  { id:7, emoji:'🎤', name:'StreamMic Studio', desc:'USB-C condenser, cardioid pattern, 32-bit float recording.', price:'$199', stars:'★★★★½', cat:'accessory', badge:'', badgeStyle:'', feat:false },
+  { id:8, emoji:'⌨️', name:'MechKeys Forge', desc:'Hot-swap gasket mount, RGB per-key, aircraft aluminium.', price:'$159', stars:'★★★★★', cat:'accessory', badge:'', badgeStyle:'', feat:false },
+];
+
+const TESTIMONIALS = [
+  { emoji:'👨‍💻', name:'Arjun Sharma', role:'Full Stack Dev', stars:'★★★★★', text:'Laptop arrived faster than expected, build quality is flawless. PixelCart is now my only tech store.' },
+  { emoji:'👩‍🎨', name:'Priya Nair', role:'UI Designer', stars:'★★★★★', text:'The Quantum Bass Pro headphones completely transformed my workflow. The ANC is genuinely unreal.' },
+  { emoji:'🧑‍🎮', name:'Rahul Patel', role:'Pro Gamer', stars:'★★★★½', text:'HyperPad Elite runs everything maxed out and stays whisper quiet. Absolute beast of a machine.' },
+  { emoji:'👩‍💼', name:'Sneha Gupta', role:'Product Manager', stars:'★★★★★', text:'NexWatch data accuracy is impressive. The titanium build just screams premium every single day.' },
+  { emoji:'🧑‍🔬', name:'Vikram Singh', role:'Data Scientist', stars:'★★★★★', text:'Impeccable support team, genuine products, honest pricing. This is what tech retail should look like.' },
+  { emoji:'👩‍🏫', name:'Kavya Menon', role:'Content Creator', stars:'★★★★½', text:'StreamMic Studio gives me studio quality audio on my bedroom desk. Subscribers noticed immediately.' },
+];
+
+/* ── STATE ── */
+let cart = 0;
+let currentCat = 'all';
+let currentSlide = 0;
+let modalProduct = null;
+const slides = document.querySelectorAll('.c-slide');
+
+/* ── CURSOR ── */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 60);
+});
+document.addEventListener('mousedown', () => { cur.style.transform = 'translate(-50%,-50%) scale(1.8)'; });
+document.addEventListener('mouseup', () => { cur.style.transform = 'translate(-50%,-50%) scale(1)'; });
+
+/* ── SCROLL ── */
+function scrollTo(sel) { document.querySelector(sel).scrollIntoView({behavior:'smooth'}); }
+
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('solid', window.scrollY > 60);
+  // Reveal
+  document.querySelectorAll('.reveal').forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 80) el.classList.add('shown');
+  });
+  // Testimonials stagger
+  document.querySelectorAll('.tcard').forEach((el, i) => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 60) {
+      setTimeout(() => el.classList.add('visible'), i * 120);
+    }
+  });
+});
+
+/* ── THEME ── */
+document.getElementById('modeBtn').addEventListener('click', () => {
+  const body = document.body;
+  const isLight = body.getAttribute('data-t') === 'light';
+  body.setAttribute('data-t', isLight ? 'dark' : 'light');
+  document.getElementById('modeBtn').textContent = isLight ? '🌙' : '☀️';
+});
+
+/* ── CAROUSEL ── */
+function buildCarouselDots() {
+  const nav = document.getElementById('cNav');
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'c-dot' + (i===0?' on':'');
+    d.style.width = i===0?'28px':'8px';
+    d.addEventListener('click', () => goSlide(i));
+    nav.appendChild(d);
+  });
+}
+
+function goSlide(idx) {
+  slides[currentSlide].classList.remove('on');
+  slides[currentSlide].classList.add('off');
+  setTimeout(() => slides[currentSlide < slides.length ? currentSlide : 0].classList.remove('off'), 550);
+  currentSlide = idx % slides.length;
+  slides[currentSlide].classList.add('on');
+  document.querySelectorAll('.c-dot').forEach((d,i) => {
+    d.classList.toggle('on', i===currentSlide);
+    d.style.width = i===currentSlide ? '28px' : '8px';
+  });
+}
+
+setInterval(() => goSlide((currentSlide + 1) % slides.length), 3800);
+
+/* ── PRODUCTS ── */
+function renderProducts(cat) {
+  const grid = document.getElementById('pgrid');
+  grid.innerHTML = '';
+  const list = cat==='all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===cat);
+  document.getElementById('pCount').textContent = list.length + ' Product' + (list.length!==1?'s':'');
+  list.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'pcard' + (p.feat?' feat':'');
+    card.style.animationDelay = i * 0.07 + 's';
+    card.innerHTML = `
+      <div class="pimg">
+        <div class="glyph-wrap">${p.emoji}</div>
+        ${p.badge ? `<span class="pbadge ${p.badgeStyle}">${p.badge}</span>` : ''}
+      </div>
+      <div class="pinfo">
+        <div class="pname">${p.name}</div>
+        <div class="pdesc">${p.desc}</div>
+        <div class="pmeta">
+          <div class="pprice">${p.price}</div>
+          <div class="pstars">${p.stars}</div>
+        </div>
+        <button class="padd" onclick="event.stopPropagation();addCart('${p.name}')"><span>+ Add to Cart</span></button>
+      </div>`;
+    card.addEventListener('click', () => openModal(p));
+    grid.appendChild(card);
+  });
+}
+
+/* ── CATEGORIES ── */
+document.querySelectorAll('.cat-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat-chip').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    currentCat = btn.dataset.cat;
+    renderProducts(currentCat);
+  });
+});
+
+/* ── CART ── */
+function addCart(name) {
+  cart++;
+  document.getElementById('cartNum').textContent = cart;
+  const el = document.getElementById('cartNum');
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  showToast(`${name} added to cart`);
+}
+
+/* ── MODAL ── */
+function openModal(p) {
+  document.getElementById('mVisual').textContent = p.emoji;
+  document.getElementById('mTag').textContent = p.cat.toUpperCase();
+  document.getElementById('mName').textContent = p.name;
+  document.getElementById('mStars').textContent = p.stars + '  4.8 / 5';
+  document.getElementById('mDesc').textContent = p.desc;
+  document.getElementById('mPrice').textContent = p.price;
+  document.getElementById('mBuy').onclick = () => { addCart(p.name); closeModal(); };
+  document.getElementById('overlay').classList.add('open');
+}
+function closeModal() { document.getElementById('overlay').classList.remove('open'); }
+document.getElementById('overlay').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+
+/* ── TOAST ── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastText').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._to);
+  t._to = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ── TIMER ── */
+function tick() {
+  let h = +document.getElementById('tH').textContent;
+  let m = +document.getElementById('tM').textContent;
+  let s = +document.getElementById('tS').textContent;
+  s--; if(s<0){s=59;m--;} if(m<0){m=59;h--;} if(h<0){h=23;}
+  document.getElementById('tH').textContent = String(h).padStart(2,'0');
+  document.getElementById('tM').textContent = String(m).padStart(2,'0');
+  document.getElementById('tS').textContent = String(s).padStart(2,'0');
+}
+setInterval(tick, 1000);
+
+/* ── TESTIMONIALS ── */
+function renderTestis() {
+  const g = document.getElementById('tgrid');
+  TESTIMONIALS.forEach(t => {
+    const c = document.createElement('div');
+    c.className = 'tcard';
+    c.innerHTML = `
+      <div class="thead">
+        <div class="tav">${t.emoji}</div>
+        <div><div class="tname">${t.name}</div><div class="trole">${t.role}</div></div>
+      </div>
+      <div class="tstars">${t.stars}</div>
+      <div class="ttext">${t.text}</div>`;
+    g.appendChild(c);
+  });
+}
+
+/* ── NEWSLETTER ── */
+function subscribe() {
+  const v = document.getElementById('subInput').value.trim();
+  if(!v||!v.includes('@')) { showToast('Enter a valid email address'); return; }
+  showToast('Subscribed! Welcome to PixelCart ✦');
+  document.getElementById('subInput').value = '';
+}
+
+/* ── INIT ── */
+buildCarouselDots();
+renderProducts('all');
+renderTestis();
+
+// Trigger scroll once for elements in view on load
+setTimeout(() => window.dispatchEvent(new Event('scroll')), 300);
+</script>
+</body>
+</html>
